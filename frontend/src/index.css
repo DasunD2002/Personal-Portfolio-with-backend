@@ -1,0 +1,220 @@
+/* index.css */
+/* Import a modern font from Google Fonts (Inter) for a clean, premium look */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Apply box-sizing border-box to all elements to include padding in width/height */
+* {
+  box-sizing: border-box;
+}
+
+/* Reset margins and padding for the body and set the default font */
+body {
+  margin: 0;
+  /* Remove default margin */
+  padding: 0;
+  /* Remove default padding */
+  font-family: 'Inter', sans-serif;
+  /* Use the Inter font, with sans-serif as fallback */
+  background-color: #0f172a;
+  /* Premium dark blue/slate background color */
+  color: #f8fafc;
+  /* Light gray/white text color for readability on dark background */
+  overflow-x: hidden;
+  /* Prevent horizontal scrolling */
+}
+
+/* Base heading styles */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  /* Remove top margin */
+  color: #ffffff;
+  /* Make headings pure white by default */
+}
+
+/* Utility class for a section container to keep content centered with a max width */
+.container {
+  max-width: 1200px;
+  /* Maximum width of the content area */
+  margin: 0 auto;
+  /* Center the container horizontally */
+  padding: 0 2rem;
+  /* Add padding on the left and right */
+}
+
+/* Make container padding smaller on strictly mobile devices for better spacing */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+}
+
+/* Utility class for section padding */
+.section-padding {
+  padding: 5rem 0;
+  /* Add top and bottom padding to sections */
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 3.5rem 0;
+    /* Reduce padding on mobile devices */
+  }
+}
+
+/* Gradient text utility class for headings to give a premium look */
+.gradient-text {
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  /* Cyan to purple gradient */
+  -webkit-background-clip: text;
+  /* Clip the background to the text (Webkit browsers) */
+  background-clip: text;
+  /* Clip the background to the text (Standard) */
+  color: transparent;
+  /* Make the actual text transparent so the gradient shows */
+  display: inline-block;
+  /* Ensure gradient works correctly */
+}
+
+/* Glassmorphism card utility for a modern transparent look */
+.glass-card {
+  background: rgba(30, 41, 59, 0.7);
+  /* Semi-transparent dark slate background */
+  backdrop-filter: blur(10px);
+  /* Blur the elements behind the card */
+  -webkit-backdrop-filter: blur(10px);
+  /* Safari support for backdrop filter */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Subtle bright border */
+  border-radius: 1rem;
+  /* Rounded corners */
+  padding: 2rem;
+  /* Inner spacing */
+}
+
+/* Nav Links hover animations */
+.nav-link {
+  color: #f8fafc;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+}
+
+/* Floating nav link soft hover background */
+.nav-link:hover {
+  background: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+}
+
+/* Animated bottom border on hover for nav links */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+/* Primary Button styles */
+.btn-primary {
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  /* Gradient background */
+  color: white;
+  /* White text */
+  padding: 0.75rem 1.5rem;
+  /* Padding for size */
+  border-radius: 0.5rem;
+  /* Rounded corners */
+  border: none;
+  /* Remove default border */
+  font-weight: 600;
+  /* Bold text */
+  cursor: pointer;
+  /* Change cursor to pointer on hover */
+  transition: opacity 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  /* Smooth transition */
+  text-decoration: none;
+  /* Remove underline if it's a link */
+  display: inline-block;
+  /* Allow padding and margins */
+}
+
+/* Primary Button hover effect */
+.btn-primary:hover {
+  opacity: 0.9;
+  /* Slightly fade out on hover */
+  transform: translateY(-2px);
+  /* Move slightly up on hover */
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+  /* Glow effect on hover */
+}
+
+/* Outline Button styles */
+.btn-outline {
+  background: transparent;
+  /* Transparent background */
+  color: #38bdf8;
+  /* Cyan text */
+  padding: 0.75rem 1.5rem;
+  /* Padding for size */
+  border-radius: 0.5rem;
+  /* Rounded corners */
+  border: 2px solid #38bdf8;
+  /* Cyan border */
+  font-weight: 600;
+  /* Bold text */
+  cursor: pointer;
+  /* Pointer cursor */
+  transition: all 0.3s ease;
+  /* Smooth transition */
+  text-decoration: none;
+  /* Remove underline */
+  display: inline-block;
+  /* Inline block element */
+}
+
+/* Outline Button hover effect */
+.btn-outline:hover {
+  background: rgba(56, 189, 248, 0.1);
+  /* Slight cyan background on hover */
+  transform: translateY(-2px);
+  /* Move slightly up */
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+  /* Glow effect */
+}
+
+/* === CSS Glow Animations === */
+
+/* Keyframes to smoothly rotate a glowing border */
+@keyframes spin-glow {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Hide navigation links entirely on small mobile screens to prevent wrapping and breaking the UI */
+@media (max-width: 600px) {
+  .nav-links {
+    display: none !important;
+  }
+}
